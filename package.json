@@ -7,7 +7,9 @@
     "dev": "node server.js",
     "start": "node server.js",
     "serve": "node server.js",
-    "build": "echo 'Static assets ready'",
+    "build": "next build",
+    "deploy": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare deploy",
+    "preview": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare preview",
     "next:build": "next build && node scripts/copy-static.js",
     "next:dev": "next dev -p 3009",
     "next:start": "next start -p 3009",
@@ -22,13 +24,15 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "@types/node": "^20.17.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.15",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "wrangler": "^4.177.0"
   },
   "keywords": [
     "psychiatrist",
